@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prindé | Creative Brand House — Built to Be Remembered</title>
+<meta name="description" content="Prindé is a Bangladesh-based Creative Brand House helping ideas become unforgettable brands through Strategy, Design, Print & Branding.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div id="preloader">
+  <div class="loader-logo">Prind<span>é</span></div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">
+      <img src="assets/logo.png" alt="Prindé" class="logo-img" onerror="this.style.display='none'">
+      <span class="logo-text">Prind<span class="accent">é</span></span>
+    </a>
+
+    <nav class="nav-menu" id="navMenu">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#products" class="nav-link">Products</a>
+      <a href="#portfolio" class="nav-link">Portfolio</a>
+      <a href="#appointment" class="nav-link">Appointment</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="searchBtn" class="icon-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button id="langToggle" class="icon-btn lang-btn" title="Switch Language">EN</button>
+      <button id="themeToggle" class="icon-btn" title="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+      <div class="notif-wrapper logged-in-only">
+        <button id="notifBtn" class="icon-btn" title="Notifications"><i class="fa-solid fa-bell"></i><span class="notif-dot" id="notifDot"></span></button>
+        <div class="notif-dropdown" id="notifDropdown"></div>
+      </div>
+      <button id="dashboardBtn" class="icon-btn logged-in-only" title="Dashboard"><i class="fa-solid fa-user"></i></button>
+      <button id="loginNavBtn" class="btn btn-outline btn-sm logged-out-only">Login</button>
+      <button id="signupNavBtn" class="btn btn-solid btn-sm logged-out-only">Sign Up</button>
+      <button id="logoutBtn" class="btn btn-outline btn-sm logged-in-only">Logout</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HOME / HERO ===== -->
+<section id="home" class="hero">
+  <div class="hero-bg-shapes"></div>
+  <div class="container hero-container">
+    <div class="hero-content">
+      <span class="eyebrow">Creative Brand House</span>
+      <h1>Built to Be <span class="highlight">Remembered.</span></h1>
+      <p class="hero-desc">Prindé is the moment an idea becomes reality. We help ideas become unforgettable brands through Strategy, Design, Print & Branding.</p>
+      <div class="hero-btns">
+        <a href="#appointment" class="btn btn-solid btn-lg">Book a Meeting <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#products" class="btn btn-outline btn-lg">Explore Products</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><h3 data-count="150">0</h3><p>Projects Delivered</p></div>
+        <div class="stat"><h3 data-count="80">0</h3><p>Happy Brands</p></div>
+        <div class="stat"><h3 data-count="30">0</h3><p>Services Offered</p></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-logo-circle"><img src="assets/logo.png" alt="Prindé" onerror="this.parentElement.innerHTML='<span class=\'fallback-p\'>P</span>'"></div>
+      <div class="glass-card floating-card card-1"><i class="fa-solid fa-palette"></i><span>Brand Strategy</span></div>
+      <div class="glass-card floating-card card-2"><i class="fa-solid fa-print"></i><span>Premium Print</span></div>
+      <div class="glass-card floating-card card-3"><i class="fa-solid fa-bullhorn"></i><span>Digital Marketing</span></div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span></span></div>
+</section>
+
+<!-- ===== BRAND STORY ===== -->
+<section class="brand-story reveal">
+  <div class="container story-container">
+    <i class="fa-solid fa-quote-left quote-icon"></i>
+    <p>"In every print shop, there comes a moment when the design is finally ready — the moment someone says, <strong>'Prindé.'</strong> That single word marks the transition from idea to reality."</p>
+    <span class="story-sign">— The Prindé Story</span>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES / PRODUCTS ===== -->
+<section id="products" class="categories-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow center">Our Products</span>
+      <h2>Explore Categories</h2>
+      <p>From business essentials to complete branding kits — everything under one creative roof.</p>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </div>
+</section>
+
+<!-- ===== RECENTLY VIEWED ===== -->
+<section class="recently-viewed-section" id="recentlyViewedSection" style="display:none;">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow center">Just For You</span><h2>Recently Viewed</h2></div>
+    <div class="category-grid" id="recentlyViewedGrid"></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="about-section">
+  <div class="container about-container">
+    <div class="about-visual reveal">
+      <div class="about-image-frame">
+        <img src="assets/logo.png" alt="Prindé Logo" class="about-logo" onerror="this.parentElement.innerHTML='<span class=\'fallback-p big\'>P</span>'">
+      </div>
+      <div class="about-badge glass-card"><i class="fa-solid fa-award"></i><span>Idea to Identity</span></div>
+    </div>
+    <div class="about-content reveal">
+      <span class="eyebrow">About Prindé</span>
+      <h2>Where Ideas Become <span class="highlight">Unforgettable Brands.</span></h2>
+      <p class="pronounce">Pronounced <strong>Prin-deh (প্রিন-দে)</strong></p>
+      <p>Prindé was born from a single moment — the moment a design is finally ready, and someone says, <em>"Prindé."</em> That word marks the transition from idea to reality. We are a Creative Brand House, not a printing shop — built to transform concepts into tangible brand experiences through design, print, and branding.</p>
+
+      <div class="mission-vision-grid">
+        <div class="mv-card glass-card">
+          <i class="fa-solid fa-eye"></i>
+          <h4>Vision</h4>
+          <p>বাংলাদেশের অন্যতম বিশ্বস্ত Creative Brand House হয়ে আন্তর্জাতিক পর্যায়ে পৌঁছানো।</p>
+        </div>
+        <div class="mv-card glass-card">
+          <i class="fa-solid fa-bullseye"></i>
+          <h4>Mission</h4>
+          <p>Strategy, Design, Print & Branding-এর মাধ্যমে ব্যবসাকে শক্তিশালী পরিচয় দেওয়া।</p>
+        </div>
+      </div>
+
+      <div class="core-values">
+        <h4>Core Values</h4>
+        <div class="value-chips">
+          <span><i class="fa-solid fa-check"></i> Precision</span>
+          <span><i class="fa-solid fa-check"></i> Reliability</span>
+          <span><i class="fa-solid fa-check"></i> Creativity</span>
+          <span><i class="fa-solid fa-check"></i> Consistency</span>
+          <span><i class="fa-solid fa-check"></i> Growth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container founder-container reveal">
+    <div class="founder-card glass-card">
+      <div class="founder-avatar"><i class="fa-solid fa-user-tie"></i></div>
+      <div class="founder-info">
+        <h3>Salauddin Ahmed</h3>
+        <span class="founder-title">Founder & Creative Director, Prindé</span>
+        <p>Salauddin Ahmed is the Founder & Creative Director of Prindé, a modern Creative Brand House dedicated to transforming ideas into unforgettable brands. With a strong passion for branding, strategy, design, and business identity, he focuses on building premium visual experiences that help businesses earn trust, stand out, and grow with confidence. His vision is to establish Prindé as one of Bangladesh's most trusted creative agencies and expand its impact globally.</p>
+        <div class="founder-socials">
+          <a href="https://www.facebook.com/salauddin.ahmed.anik" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.instagram.com/salauddinanik/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/salauddin-ahmed-b52000215/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container team-container reveal">
+    <div class="section-head"><span class="eyebrow center">Our People</span><h2>Meet The Team</h2></div>
+    <div class="team-grid">
+      <div class="team-card glass-card">
+        <div class="team-avatar"><i class="fa-solid fa-user-tie"></i></div>
+        <h4>Salauddin Ahmed</h4><span>Founder & Creative Director</span>
+      </div>
+      <div class="team-card glass-card">
+        <div class="team-avatar"><i class="fa-solid fa-pen-nib"></i></div>
+        <h4>Design Team</h4><span>Graphic & Brand Designers</span>
+      </div>
+      <div class="team-card glass-card">
+        <div class="team-avatar"><i class="fa-solid fa-bullhorn"></i></div>
+        <h4>Marketing Team</h4><span>Digital Marketing Specialists</span>
+      </div>
+      <div class="team-card glass-card">
+        <div class="team-avatar"><i class="fa-solid fa-code"></i></div>
+        <h4>Development Team</h4><span>Web & UI Developers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow center">What We Do</span>
+      <h2>Our Services</h2>
+      <p>Everything a growing brand needs — from strategy to execution.</p>
+    </div>
+
+    <div class="service-tabs reveal">
+      <button class="service-tab active" data-service="branding"><i class="fa-solid fa-palette"></i> Branding & Identity</button>
+      <button class="service-tab" data-service="print"><i class="fa-solid fa-print"></i> Print & Packaging</button>
+      <button class="service-tab" data-service="web"><i class="fa-solid fa-laptop-code"></i> Web & Digital Design</button>
+      <button class="service-tab" data-service="marketing"><i class="fa-solid fa-bullhorn"></i> Digital Marketing</button>
+      <button class="service-tab" data-service="media"><i class="fa-solid fa-camera"></i> Photography & Video</button>
+    </div>
+
+    <div class="service-panel active" data-panel="branding">
+      <div class="service-includes">
+        <span>Brand Strategy</span><span>Logo Design</span><span>Visual Identity</span><span>Brand Guidelines</span>
+        <span>Corporate Identity</span><span>Business Rebranding</span><span>Brand Consultation</span><span>Creative Direction</span>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card glass-card">
+          <h4>Basic</h4><div class="price">৳8,000</div><p class="price-desc">Perfect for startups</p>
+          <ul><li><i class="fa-solid fa-check"></i>3 Logo Concepts</li><li><i class="fa-solid fa-check"></i>2 Revisions</li><li><i class="fa-solid fa-check"></i>Basic Brand Guide</li><li><i class="fa-solid fa-check"></i>Source Files</li></ul>
+          <button class="btn btn-outline btn-block order-package" data-package="Branding & Identity - Basic (৳8,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card featured">
+          <span class="badge">Most Popular</span>
+          <h4>Standard</h4><div class="price">৳18,000</div><p class="price-desc">For growing businesses</p>
+          <ul><li><i class="fa-solid fa-check"></i>5 Logo Concepts</li><li><i class="fa-solid fa-check"></i>Full Visual Identity</li><li><i class="fa-solid fa-check"></i>Stationery Design</li><li><i class="fa-solid fa-check"></i>4 Revisions</li><li><i class="fa-solid fa-check"></i>Brand Guidelines</li></ul>
+          <button class="btn btn-solid btn-block order-package" data-package="Branding & Identity - Standard (৳18,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card">
+          <h4>Premium</h4><div class="price">৳35,000</div><p class="price-desc">Complete brand system</p>
+          <ul><li><i class="fa-solid fa-check"></i>Unlimited Concepts</li><li><i class="fa-solid fa-check"></i>Full Identity + Guide Book</li><li><i class="fa-solid fa-check"></i>Social Media Kit</li><li><i class="fa-solid fa-check"></i>Unlimited Revisions</li><li><i class="fa-solid fa-check"></i>Priority Support</li></ul>
+          <button class="btn btn-outline btn-block order-package" data-package="Branding & Identity - Premium (৳35,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card enterprise">
+          <h4>Enterprise</h4><div class="price">Custom Quote</div><p class="price-desc">For established companies</p>
+          <ul><li><i class="fa-solid fa-check"></i>Full Rebranding</li><li><i class="fa-solid fa-check"></i>Strategy Workshop</li><li><i class="fa-solid fa-check"></i>Dedicated Creative Team</li><li><i class="fa-solid fa-check"></i>Ongoing Consultation</li></ul>
+          <button class="btn btn-solid btn-block scroll-appt">Get Custom Quote</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-panel" data-panel="print">
+      <div class="service-includes">
+        <span>Packaging Design</span><span>Print Design</span><span>Stationery Design</span><span>Commercial Printing</span>
+        <span>Large Format Printing</span><span>Offset Printing</span><span>Digital Printing</span><span>Corporate Gifts</span>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card glass-card">
+          <h4>Basic</h4><div class="price">৳5,000</div><p class="price-desc">Design essentials</p>
+          <ul><li><i class="fa-solid fa-check"></i>Business Card Design</li><li><i class="fa-solid fa-check"></i>Stationery Design</li><li><i class="fa-solid fa-check"></i>Print-ready File</li></ul>
+          <button class="btn btn-outline btn-block order-package" data-package="Print & Packaging - Basic (৳5,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card featured">
+          <span class="badge">Most Popular</span>
+          <h4>Standard</h4><div class="price">৳15,000</div><p class="price-desc">Small batch production</p>
+          <ul><li><i class="fa-solid fa-check"></i>Packaging Design</li><li><i class="fa-solid fa-check"></i>Print Production</li><li><i class="fa-solid fa-check"></i>Digital Printing</li><li><i class="fa-solid fa-check"></i>Quality Check</li></ul>
+          <button class="btn btn-solid btn-block order-package" data-package="Print & Packaging - Standard (৳15,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card">
+          <h4>Premium</h4><div class="price">৳30,000</div><p class="price-desc">Full packaging suite</p>
+          <ul><li><i class="fa-solid fa-check"></i>Full Packaging Suite</li><li><i class="fa-solid fa-check"></i>Large Format Printing</li><li><i class="fa-solid fa-check"></i>Offset Printing</li><li><i class="fa-solid fa-check"></i>Delivery Included</li></ul>
+          <button class="btn btn-outline btn-block order-package" data-package="Print & Packaging - Premium (৳30,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card enterprise">
+          <h4>Enterprise</h4><div class="price">Custom Quote</div><p class="price-desc">Bulk corporate orders</p>
+          <ul><li><i class="fa-solid fa-check"></i>Bulk Printing</li><li><i class="fa-solid fa-check"></i>Corporate Gifts</li><li><i class="fa-solid fa-check"></i>Dedicated Account Manager</li></ul>
+          <button class="btn btn-solid btn-block scroll-appt">Get Custom Quote</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-panel" data-panel="web">
+      <div class="service-includes">
+        <span>Website Design</span><span>Landing Page</span><span>UI/UX Design</span><span>Social Media Design</span><span>Digital Branding</span>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card glass-card">
+          <h4>Basic</h4><div class="price">৳12,000</div><p class="price-desc">Single page presence</p>
+          <ul><li><i class="fa-solid fa-check"></i>1-Page Landing Page</li><li><i class="fa-solid fa-check"></i>Mobile Responsive</li><li><i class="fa-solid fa-check"></i>Basic SEO Setup</li></ul>
+          <button class="btn btn-outline btn-block order-package" data-package="Web & Digital Design - Basic (৳12,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card featured">
+          <span class="badge">Most Popular</span>
+          <h4>Standard</h4><div class="price">৳30,000</div><p class="price-desc">Full business website</p>
+          <ul><li><i class="fa-solid fa-check"></i>5-Page Website</li><li><i class="fa-solid fa-check"></i>Basic UI/UX</li><li><i class="fa-solid fa-check"></i>Contact Form</li><li><i class="fa-solid fa-check"></i>SEO Optimized</li></ul>
+          <button class="btn btn-solid btn-block order-package" data-package="Web & Digital Design - Standard (৳30,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card">
+          <h4>Premium</h4><div class="price">৳60,000</div><p class="price-desc">Complete web solution</p>
+          <ul><li><i class="fa-solid fa-check"></i>Full Website + CMS</li><li><i class="fa-solid fa-check"></i>Custom UI/UX</li><li><i class="fa-solid fa-check"></i>Social Media Design Kit</li><li><i class="fa-solid fa-check"></i>3 Months Support</li></ul>
+          <button class="btn btn-outline btn-block order-package" data-package="Web & Digital Design - Premium (৳60,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card enterprise">
+          <h4>Enterprise</h4><div class="price">Custom Quote</div><p class="price-desc">E-commerce / Web App</p>
+          <ul><li><i class="fa-solid fa-check"></i>E-commerce Platform</li><li><i class="fa-solid fa-check"></i>Custom Web Application</li><li><i class="fa-solid fa-check"></i>Ongoing Maintenance</li></ul>
+          <button class="btn btn-solid btn-block scroll-appt">Get Custom Quote</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-panel" data-panel="marketing">
+      <div class="service-includes">
+        <span>Facebook Marketing</span><span>Instagram Marketing</span><span>Google Ads</span><span>SEO</span>
+        <span>Content Marketing</span><span>Email Marketing</span><span>Marketing Strategy</span><span>Campaign Design</span>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card glass-card">
+          <h4>Basic</h4><div class="price">৳10,000<small>/mo</small></div><p class="price-desc">Social presence starter</p>
+          <ul><li><i class="fa-solid fa-check"></i>Facebook + Instagram Mgmt</li><li><i class="fa-solid fa-check"></i>12 Posts/Month</li><li><i class="fa-solid fa-check"></i>Monthly Report</li></ul>
+          <button class="btn btn-outline btn-block order-package" data-package="Digital Marketing - Basic (৳10,000/mo)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card featured">
+          <span class="badge">Most Popular</span>
+          <h4>Standard</h4><div class="price">৳25,000<small>/mo</small></div><p class="price-desc">Growth focused</p>
+          <ul><li><i class="fa-solid fa-check"></i>SMM + Google Ads</li><li><i class="fa-solid fa-check"></i>Content Creation</li><li><i class="fa-solid fa-check"></i>Ad Budget Management</li><li><i class="fa-solid fa-check"></i>Bi-weekly Report</li></ul>
+          <button class="btn btn-solid btn-block order-package" data-package="Digital Marketing - Standard (৳25,000/mo)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card">
+          <h4>Premium</h4><div class="price">৳45,000<small>/mo</small></div><p class="price-desc">Full funnel marketing</p>
+          <ul><li><i class="fa-solid fa-check"></i>SEO + Ads + Email</li><li><i class="fa-solid fa-check"></i>Content Strategy</li><li><i class="fa-solid fa-check"></i>Campaign Design</li><li><i class="fa-solid fa-check"></i>Weekly Reporting</li></ul>
+          <button class="btn btn-outline btn-block order-package" data-package="Digital Marketing - Premium (৳45,000/mo)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card enterprise">
+          <h4>Enterprise</h4><div class="price">Custom Quote</div><p class="price-desc">Multi-platform scale</p>
+          <ul><li><i class="fa-solid fa-check"></i>Multi-Platform Campaigns</li><li><i class="fa-solid fa-check"></i>Dedicated Strategist</li><li><i class="fa-solid fa-check"></i>Advanced Analytics</li></ul>
+          <button class="btn btn-solid btn-block scroll-appt">Get Custom Quote</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-panel" data-panel="media">
+      <div class="service-includes">
+        <span>Photography</span><span>Product Photography</span><span>Video Editing</span><span>Motion Graphics</span>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card glass-card">
+          <h4>Basic</h4><div class="price">৳6,000</div><p class="price-desc">Product shoot starter</p>
+          <ul><li><i class="fa-solid fa-check"></i>10 Product Photos</li><li><i class="fa-solid fa-check"></i>Basic Editing</li><li><i class="fa-solid fa-check"></i>High-Res Files</li></ul>
+          <button class="btn btn-outline btn-block order-package" data-package="Photography & Video - Basic (৳6,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card featured">
+          <span class="badge">Most Popular</span>
+          <h4>Standard</h4><div class="price">৳15,000</div><p class="price-desc">Photo + video combo</p>
+          <ul><li><i class="fa-solid fa-check"></i>Product Photography</li><li><i class="fa-solid fa-check"></i>Basic Video Editing</li><li><i class="fa-solid fa-check"></i>Social Media Format</li></ul>
+          <button class="btn btn-solid btn-block order-package" data-package="Photography & Video - Standard (৳15,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card">
+          <h4>Premium</h4><div class="price">৳30,000</div><p class="price-desc">Full production</p>
+          <ul><li><i class="fa-solid fa-check"></i>Full Day Shoot</li><li><i class="fa-solid fa-check"></i>Motion Graphics</li><li><i class="fa-solid fa-check"></i>Advanced Editing</li></ul>
+          <button class="btn btn-outline btn-block order-package" data-package="Photography & Video - Premium (৳30,000)">Choose Plan</button>
+        </div>
+        <div class="price-card glass-card enterprise">
+          <h4>Enterprise</h4><div class="price">Custom Quote</div><p class="price-desc">Commercial production</p>
+          <ul><li><i class="fa-solid fa-check"></i>Commercial Video</li><li><i class="fa-solid fa-check"></i>Multi-day Production</li><li><i class="fa-solid fa-check"></i>Full Creative Team</li></ul>
+          <button class="btn btn-solid btn-block scroll-appt">Get Custom Quote</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section id="portfolio" class="portfolio-section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow center">Our Work</span><h2>Portfolio</h2><p>A glimpse into brands we've helped bring to life.</p></div>
+    <div class="portfolio-filters reveal">
+      <button class="pf-filter active" data-filter="all">All</button>
+      <button class="pf-filter" data-filter="branding">Branding</button>
+      <button class="pf-filter" data-filter="print">Print</button>
+      <button class="pf-filter" data-filter="web">Web</button>
+      <button class="pf-filter" data-filter="marketing">Marketing</button>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="reviews-section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow center">Testimonials</span><h2>What Our Clients Say</h2></div>
+    <div class="review-slider reveal">
+      <div class="review-track" id="reviewTrack"></div>
+      <div class="review-nav">
+        <button id="reviewPrev"><i class="fa-solid fa-arrow-left"></i></button>
+        <div class="review-dots" id="reviewDots"></div>
+        <button id="reviewNext"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOG ===== -->
+<section class="blog-section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow center">Insights</span><h2>From Our Blog</h2><p>Branding tips, design trends & business growth insights — coming soon.</p></div>
+    <div class="blog-grid reveal" id="blogGrid"></div>
+  </div>
+</section>
+
+<!-- ===== APPOINTMENT ===== -->
+<section id="appointment" class="appointment-section">
+  <div class="container appt-container">
+    <div class="appt-info reveal">
+      <span class="eyebrow">Let's Talk</span>
+      <h2>Book a Free Consultation</h2>
+      <p>Have an idea? Let's discuss how we can turn it into a remembered brand. Pick a date & time that works for you.</p>
+      <ul class="appt-points">
+        <li><i class="fa-solid fa-circle-check"></i> 15-60 minutes free consultation</li>
+        <li><i class="fa-solid fa-circle-check"></i> Online (Zoom/Google Meet) or Offline (Office visit)</li>
+        <li><i class="fa-solid fa-circle-check"></i> No obligation, just clarity</li>
+      </ul>
+      <div class="appt-office glass-card">
+        <i class="fa-solid fa-location-dot"></i>
+        <p>Chakbazar, Chattogram, Bangladesh</p>
+      </div>
+    </div>
+    <form id="appointmentForm" class="appt-form glass-card reveal">
+      <h3>Schedule Meeting</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" id="apName" required></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="apPhone" required></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="apEmail" required></div>
+      <div class="form-row">
+        <div class="form-group"><label>Meeting Date</label><input type="date" id="meetingDate" required></div>
+        <div class="form-group"><label>Meeting Time</label><input type="time" id="meetingTime" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Online / Offline</label>
+          <select id="meetingType" required>
+            <option value="">Select</option>
+            <option>Online</option>
+            <option>Offline</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Meeting Duration</label>
+          <select id="meetingDuration" required>
+            <option value="">Select</option>
+            <option>15 minutes</option>
+            <option>30 minutes</option>
+            <option>45 minutes</option>
+            <option>60 minutes</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Topic</label>
+        <select id="meetingTopic" required>
+          <option value="">Select a topic</option>
+          <option>Branding & Logo Design</option>
+          <option>Website Design</option>
+          <option>Digital Marketing</option>
+          <option>Print & Packaging</option>
+          <option>Full Rebranding</option>
+          <option>General Consultation</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>One-line Meeting Note</label>
+        <input type="text" id="meetingNote" maxlength="120" placeholder="e.g. Need a new logo for my restaurant" required>
+      </div>
+      <button type="submit" class="btn btn-solid btn-block">Confirm Appointment <i class="fa-solid fa-calendar-check"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow center">Get In Touch</span><h2>Contact Us</h2></div>
+
+    <div class="support-grid reveal">
+      <div class="support-card glass-card"><i class="fa-solid fa-headset"></i><h4>Customer Care</h4><p>We're here to help with any questions.</p><a href="tel:+8801856022045">Call Now</a></div>
+      <div class="support-card glass-card"><i class="fa-solid fa-truck-fast"></i><h4>Shipping & Delivery</h4><p>Nationwide delivery, fast & reliable.</p><a href="#" data-info="shipping">Learn More</a></div>
+      <div class="support-card glass-card"><i class="fa-solid fa-bag-shopping"></i><h4>Order</h4><p>Place a custom order easily.</p><a href="#products">Start Order</a></div>
+      <div class="support-card glass-card"><i class="fa-solid fa-rotate-left"></i><h4>Returns & Refunds</h4><p>Hassle-free return policy.</p><a href="#" data-info="returns">Read Policy</a></div>
+    </div>
+
+    <div class="contact-grid">
+      <form id="contactForm" class="contact-form glass-card reveal">
+        <h3>Send a Message</h3>
+        <div class="form-group"><label>Name</label><input type="text" id="cName" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="cEmail" required></div>
+        <div class="form-group"><label>Subject</label><input type="text" id="cSubject" required></div>
+        <div class="form-group"><label>Message</label><textarea rows="4" id="cMessage" required></textarea></div>
+        <button type="submit" class="btn btn-solid btn-block">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+
+      <div class="contact-side reveal">
+        <div class="map-placeholder">
+          <iframe src="https://www.google.com/maps?q=Chakbazar,Chattogram,Bangladesh&output=embed" loading="lazy" title="map"></iframe>
+        </div>
+        <div class="contact-details glass-card">
+          <a href="mailto:salauddinanik40@gmail.com"><i class="fa-solid fa-envelope"></i> salauddinanik40@gmail.com</a>
+          <a href="tel:+8801856022045"><i class="fa-solid fa-phone"></i> +880 1856-022045</a>
+          <a href="https://wa.me/8801856022045" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp Chat</a>
+          <a href="https://www.facebook.com/salauddin.ahmed.anik" target="_blank"><i class="fa-brands fa-facebook-messenger"></i> Messenger</a>
+          <div class="social-row">
+            <a href="https://www.facebook.com/salauddin.ahmed.anik" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://www.instagram.com/salauddinanik/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/salauddin-ahmed-b52000215/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="faq-section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow center">FAQ</span><h2>Frequently Asked Questions</h2></div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">How long does a typical branding project take? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a"><p>Depending on the package, projects typically take 3–10 business days.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you provide source files? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a"><p>Yes, all final source files are provided upon project completion and full payment.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What payment methods do you accept? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a"><p>We accept bKash, Nagad, and Bank Transfer. Card payment is coming soon.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I request revisions? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a"><p>Yes, the number of revisions depends on your selected package.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you deliver printed products nationwide? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a"><p>Yes, we deliver across Bangladesh through trusted courier partners.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter-section">
+  <div class="container newsletter-box glass-card reveal">
+    <div class="newsletter-text"><h3>Stay Updated</h3><p>Get branding tips, offers & updates directly to your inbox.</p></div>
+    <form id="newsletterForm">
+      <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+      <button type="submit" class="btn btn-solid">Subscribe <i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <img src="assets/logo.png" alt="Prindé" class="footer-logo" onerror="this.style.display='none'">
+        <span class="logo-text">Prind<span class="accent">é</span></span>
+      </div>
+      <p>Built to Be Remembered. Prindé is a Bangladesh-based Creative Brand House helping ideas become unforgettable brands.</p>
+      <div class="social-row">
+        <a href="https://www.facebook.com/salauddin.ahmed.anik" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/salauddinanik/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/salauddin-ahmed-b52000215/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://wa.me/8801856022045" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Support</h4>
+      <a href="#contact">Customer Care</a>
+      <a href="#" data-info="shipping">Shipping & Delivery</a>
+      <a href="#" data-info="returns">Returns & Refunds</a>
+      <a href="#" id="trackOrderLink">Order Tracking</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#appointment">Book Appointment</a>
+      <a href="#" data-info="privacy">Privacy Policy</a>
+      <a href="#" data-info="terms">Terms & Conditions</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-location-dot"></i> Chakbazar, Chattogram, Bangladesh</p>
+      <p><i class="fa-solid fa-phone"></i> +880 1856-022045</p>
+      <p><i class="fa-solid fa-envelope"></i> salauddinanik40@gmail.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Prindé. All Rights Reserved. | Built to Be Remembered.</p>
+  </div>
+</footer>
+
+<button id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+<a href="https://wa.me/8801856022045" target="_blank" class="floating-whatsapp" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button class="floating-chat" id="liveChatBtn" title="Live Chat"><i class="fa-solid fa-comment-dots"></i></button>
+<div class="chat-box" id="chatBox">
+  <div class="chat-header"><span>Prindé Support</span><button id="closeChatBox"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">👋 Hi! How can we help you today? Our team usually replies within a few hours.</div>
+  </div>
+  <div class="chat-input-row"><input type="text" id="chatInput" placeholder="Type a message..."><button id="chatSendBtn"><i class="fa-solid fa-paper-plane"></i></button></div>
+</div>
+
+<div class="cookie-consent" id="cookieConsent">
+  <p><i class="fa-solid fa-cookie-bite"></i> We use cookies to improve your experience. By continuing, you agree to our <a href="#" data-info="privacy">Privacy Policy</a>.</p>
+  <div class="cookie-actions">
+    <button class="btn btn-outline btn-sm" id="cookieDecline">Decline</button>
+    <button class="btn btn-solid btn-sm" id="cookieAccept">Accept</button>
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box glass-card">
+    <button class="modal-close" data-close="loginModal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-header">
+      <img src="assets/logo.png" class="modal-logo" onerror="this.style.display='none'">
+      <h2>Welcome Back</h2><p>Login to your Prindé account</p>
+    </div>
+    <form id="loginForm">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required></div>
+      <div class="form-group password-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required>
+        <button type="button" class="toggle-pass" data-target="loginPassword"><i class="fa-solid fa-eye"></i></button>
+      </div>
+      <div class="form-flex">
+        <label class="checkbox-label"><input type="checkbox" id="rememberMe"> Remember Me</label>
+        <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+      </div>
+      <button type="submit" class="btn btn-solid btn-block" id="loginSubmitBtn">Login <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+      <div class="divider"><span>or continue with</span></div>
+      <div class="social-login">
+        <button type="button" class="btn btn-social" id="googleLoginBtn"><i class="fa-brands fa-google"></i> Google</button>
+        <button type="button" class="btn btn-social" id="fbLoginBtn"><i class="fa-brands fa-facebook"></i> Facebook</button>
+      </div>
+      <p class="modal-switch">Don't have an account? <a href="#" id="switchToSignup">Sign Up</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- ===== SIGNUP MODAL ===== -->
+<div class="modal-overlay" id="signupModal">
+  <div class="modal-box glass-card modal-lg">
+    <button class="modal-close" data-close="signupModal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-header">
+      <img src="assets/logo.png" class="modal-logo" onerror="this.style.display='none'">
+      <h2>Create Account</h2><p>Join Prindé and start building your brand</p>
+    </div>
+    <form id="signupForm">
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="suFullName" required></div>
+        <div class="form-group"><label>Business Name</label><input type="text" id="suBusinessName"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone *</label><input type="tel" id="suPhone" required></div>
+        <div class="form-group"><label>Email *</label><input type="email" id="suEmail" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group password-group"><label>Password *</label><input type="password" id="suPassword" required><button type="button" class="toggle-pass" data-target="suPassword"><i class="fa-solid fa-eye"></i></button></div>
+        <div class="form-group password-group"><label>Confirm Password *</label><input type="password" id="suConfirmPassword" required><button type="button" class="toggle-pass" data-target="suConfirmPassword"><i class="fa-solid fa-eye"></i></button></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Country</label><input type="text" id="suCountry" value="Bangladesh"></div>
+        <div class="form-group"><label>City</label><input type="text" id="suCity"></div>
+      </div>
+      <div class="form-group"><label>Address</label><input type="text" id="suAddress"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Postal Code</label><input type="text" id="suPostal"></div>
+        <div class="form-group"><label>Trade License (Optional)</label><input type="text" id="suTradeLicense"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>TIN (Optional)</label><input type="text" id="suTIN"></div>
+        <div class="form-group"><label>Profile Picture</label><input type="file" id="suProfilePic" accept="image/*"></div>
+      </div>
+      <label class="checkbox-label"><input type="checkbox" id="suTerms" required> I agree to the <a href="#" data-info="terms">Terms & Conditions</a></label>
+      <label class="checkbox-label"><input type="checkbox" id="suNewsletter"> Subscribe to newsletter for offers & updates</label>
+      <button type="submit" class="btn btn-solid btn-block" id="signupSubmitBtn">Create Account <i class="fa-solid fa-user-plus"></i></button>
+      <p class="modal-switch">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- ===== FORGOT PASSWORD MODAL ===== -->
+<div class="modal-overlay" id="forgotModal">
+  <div class="modal-box glass-card">
+    <button class="modal-close" data-close="forgotModal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-header"><h2>Reset Password</h2><p>Enter your registered email address</p></div>
+    <div class="form-group"><input type="email" id="forgotEmail" placeholder="you@example.com"></div>
+    <button class="btn btn-solid btn-block" id="forgotSubmitBtn">Send Reset Link <i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- ===== SEARCH MODAL ===== -->
+<div class="modal-overlay" id="searchModal">
+  <div class="modal-box glass-card search-box">
+    <button class="modal-close" data-close="searchModal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="search-input-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="searchInput" placeholder="Search products, services...">
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ===== ORDER MODAL ===== -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal-box glass-card modal-lg">
+    <button class="modal-close" data-close="orderModal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-header"><h2>Place Your Order</h2><p id="orderProductName">Custom Order</p></div>
+    <div class="stepper">
+      <div class="step active" data-step="1"><span>1</span>Details</div>
+      <div class="step" data-step="2"><span>2</span>Checklist</div>
+      <div class="step" data-step="3"><span>3</span>Payment</div>
+    </div>
+    <form id="orderForm">
+      <div class="step-panel active" data-panel="1">
+        <div class="form-group"><label>Product / Service</label><input type="text" id="orderProductInput" readonly></div>
+        <div class="form-row">
+          <div class="form-group"><label>Quantity</label><input type="number" id="orderQty" min="1" value="1" required></div>
+          <div class="form-group"><label>Expected Delivery</label><input type="date" id="orderDelivery"></div>
+        </div>
+        <div class="form-group"><label>Order Details / Specifications</label><textarea rows="3" id="orderDetails" placeholder="Size, color, material, design instructions..."></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Contact Phone</label><input type="tel" id="orderPhone" required></div>
+          <div class="form-group"><label>Delivery Address</label><input type="text" id="orderAddress" required></div>
+        </div>
+        <button type="button" class="btn btn-solid btn-block next-step">Next: Design Checklist <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+
+      <div class="step-panel" data-panel="2">
+        <p class="checklist-note">Please confirm your design file meets the following requirements:</p>
+        <div class="checklist-grid">
+          <label class="checklist-item"><input type="checkbox" name="checklist" value="Design Ready"> Design Ready</label>
+          <label class="checklist-item"><input type="checkbox" name="checklist" value="CMYK"> CMYK Color Mode</label>
+          <label class="checklist-item"><input type="checkbox" name="checklist" value="300 DPI"> 300 DPI Resolution</label>
+          <label class="checklist-item"><input type="checkbox" name="checklist" value="Bleed"> Bleed Added</label>
+          <label class="checklist-item"><input type="checkbox" name="checklist" value="Font Outline"> Font Outlined</label>
+          <label class="checklist-item"><input type="checkbox" name="checklist" value="Correct Size"> Correct Size</label>
+          <label class="checklist-item"><input type="checkbox" name="checklist" value="Spelling Checked"> Spelling Checked</label>
+          <label class="checklist-item"><input type="checkbox" name="checklist" value="Contact Info Checked"> Contact Info Checked</label>
+          <label class="checklist-item"><input type="checkbox" name="checklist" value="Approval Given"> Approval Given</label>
+        </div>
+        <div class="form-group"><label>Design File Name (optional)</label><input type="text" id="orderDesignFile" placeholder="e.g. logo-final.pdf"></div>
+        <div class="step-btns">
+          <button type="button" class="btn btn-outline prev-step">Back</button>
+          <button type="button" class="btn btn-solid next-step">Next: Payment <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <div class="step-panel" data-panel="3">
+        <div class="pay-tabs">
+          <button type="button" class="pay-tab active" data-pay="bkash"><i class="fa-solid fa-mobile-screen"></i> bKash</button>
+          <button type="button" class="pay-tab" data-pay="nagad"><i class="fa-solid fa-mobile-screen"></i> Nagad</button>
+          <button type="button" class="pay-tab" data-pay="bank"><i class="fa-solid fa-building-columns"></i> Bank</button>
+          <button type="button" class="pay-tab" data-pay="card"><i class="fa-solid fa-credit-card"></i> Card</button>
+          <button type="button" class="pay-tab" data-pay="qr"><i class="fa-solid fa-qrcode"></i> QR</button>
+        </div>
+        <div class="pay-panel active" data-paypanel="bkash">
+          <div class="pay-info-box"><i class="fa-solid fa-circle-info"></i><p>Send Money to the bKash Personal number below, then enter the Transaction ID.</p></div>
+          <div class="pay-number">01856022045 <button type="button" class="copy-btn" data-copy="01856022045"><i class="fa-regular fa-copy"></i> Copy</button></div>
+        </div>
+        <div class="pay-panel" data-paypanel="nagad">
+          <div class="pay-info-box"><i class="fa-solid fa-circle-info"></i><p>Send Money to the Nagad Personal number below, then enter the Transaction ID.</p></div>
+          <div class="pay-number">01856022045 <button type="button" class="copy-btn" data-copy="01856022045"><i class="fa-regular fa-copy"></i> Copy</button></div>
+        </div>
+        <div class="pay-panel" data-paypanel="bank">
+          <div class="pay-info-box"><i class="fa-solid fa-circle-info"></i><p>Transfer to the following bank account:</p></div>
+          <ul class="bank-details">
+            <li><strong>Bank:</strong> Dutch-Bangla Bank Ltd.</li>
+            <li><strong>Account Name:</strong> Salauddin Ahmed</li>
+            <li><strong>Account Number:</strong> 1234-5678-9012 (To be updated)</li>
+          </ul>
+        </div>
+        <div class="pay-panel" data-paypanel="card">
+          <div class="pay-info-box coming-soon"><i class="fa-solid fa-lock"></i><p>Card Payment (Visa/Mastercard) — Coming Soon</p></div>
+        </div>
+        <div class="pay-panel" data-paypanel="qr">
+          <div class="qr-placeholder"><i class="fa-solid fa-qrcode"></i><p>Scan QR to Pay — Coming Soon</p></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Transaction ID</label><input type="text" id="transactionId" placeholder="e.g. 8N7X3K2P" required></div>
+          <div class="form-group"><label>Payment Screenshot File Name</label><input type="text" id="paymentScreenshot" placeholder="e.g. payment-proof.jpg"></div>
+        </div>
+        <div class="step-btns">
+          <button type="button" class="btn btn-outline prev-step">Back</button>
+          <button type="submit" class="btn btn-solid" id="orderSubmitBtn">Submit Order <i class="fa-solid fa-check"></i></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== TRACK ORDER MODAL ===== -->
+<div class="modal-overlay" id="trackModal">
+  <div class="modal-box glass-card">
+    <button class="modal-close" data-close="trackModal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-header"><h2>Track Your Order</h2><p>Enter your Order ID or Transaction ID</p></div>
+    <div class="form-group"><input type="text" id="trackInput" placeholder="e.g. PRD-10234"></div>
+    <button class="btn btn-solid btn-block" id="trackBtn">Track Order <i class="fa-solid fa-magnifying-glass"></i></button>
+    <div id="trackResult" class="track-result"></div>
+  </div>
+</div>
+
+<!-- ===== INFO MODAL ===== -->
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-box glass-card">
+    <button class="modal-close" data-close="infoModal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-header"><h2 id="infoTitle">Title</h2></div>
+    <div class="info-content" id="infoContent"></div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="dashboard-page" id="dashboardPage">
+  <div class="dashboard-sidebar">
+    <div class="dash-user">
+      <div class="dash-avatar" id="dashAvatar"><i class="fa-solid fa-user"></i></div>
+      <h4 id="dashUserName">User</h4>
+      <p id="dashUserEmail">email@example.com</p>
+    </div>
+    <nav class="dash-nav">
+      <button class="dash-link active" data-tab="overview"><i class="fa-solid fa-gauge"></i> Overview</button>
+      <button class="dash-link" data-tab="orders"><i class="fa-solid fa-box"></i> Orders</button>
+      <button class="dash-link" data-tab="invoices"><i class="fa-solid fa-file-invoice"></i> Invoices</button>
+      <button class="dash-link" data-tab="downloads"><i class="fa-solid fa-download"></i> Downloads</button>
+      <button class="dash-link" data-tab="appointments"><i class="fa-solid fa-calendar-check"></i> Appointments</button>
+      <button class="dash-link" data-tab="wishlist"><i class="fa-solid fa-heart"></i> Wishlist</button>
+      <button class="dash-link" data-tab="profile"><i class="fa-solid fa-id-card"></i> Profile</button>
+      <button class="dash-link" data-tab="address"><i class="fa-solid fa-location-dot"></i> Address</button>
+    </nav>
+    <button class="btn btn-outline btn-block" id="dashLogout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+    <button class="btn-close-dash" id="closeDashboard"><i class="fa-solid fa-xmark"></i> Back to Site</button>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="dash-tab active" data-panel="overview">
+      <h2>Overview</h2>
+      <div class="overview-grid">
+        <div class="ov-card glass-card"><i class="fa-solid fa-box"></i><h3 id="ovOrders">0</h3><p>Total Orders</p></div>
+        <div class="ov-card glass-card"><i class="fa-solid fa-calendar-check"></i><h3 id="ovAppointments">0</h3><p>Appointments</p></div>
+        <div class="ov-card glass-card"><i class="fa-solid fa-heart"></i><h3 id="ovWishlist">0</h3><p>Wishlist Items</p></div>
+        <div class="ov-card glass-card"><i class="fa-solid fa-file-invoice"></i><h3 id="ovInvoices">0</h3><p>Invoices</p></div>
+      </div>
+    </div>
+
+    <div class="dash-tab" data-panel="orders">
+      <h2>My Orders</h2>
+      <div class="table-wrap"><table id="ordersTable"><thead><tr><th>Order ID</th><th>Product</th><th>Qty</th><th>Status</th><th>Date</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="dash-tab" data-panel="invoices">
+      <h2>Invoices</h2>
+      <div class="table-wrap"><table id="invoicesTable"><thead><tr><th>Invoice ID</th><th>Product</th><th>Amount Info</th><th>Date</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="dash-tab" data-panel="downloads">
+      <h2>Downloads</h2>
+      <p class="empty-note">Your final design files & deliverables will appear here once an order is completed.</p>
+    </div>
+
+    <div class="dash-tab" data-panel="appointments">
+      <h2>My Appointments</h2>
+      <div class="table-wrap"><table id="apptTable"><thead><tr><th>Date</th><th>Time</th><th>Type</th><th>Topic</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="dash-tab" data-panel="wishlist">
+      <h2>Wishlist</h2>
+      <div class="category-grid" id="wishlistGrid"></div>
+    </div>
+
+    <div class="dash-tab" data-panel="profile">
+      <h2>Profile</h2>
+      <form id="profileForm" class="dash-form glass-card">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="pfFullName"></div>
+          <div class="form-group"><label>Business Name</label><input type="text" id="pfBusinessName"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone</label><input type="tel" id="pfPhone"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="pfEmail" readonly></div>
+        </div>
+        <button type="submit" class="btn btn-solid">Save Changes <i class="fa-solid fa-floppy-disk"></i></button>
+      </form>
+    </div>
+
+    <div class="dash-tab" data-panel="address">
+      <h2>Address</h2>
+      <form id="addressForm" class="dash-form glass-card">
+        <div class="form-row">
+          <div class="form-group"><label>Country</label><input type="text" id="adCountry"></div>
+          <div class="form-group"><label>City</label><input type="text" id="adCity"></div>
+        </div>
+        <div class="form-group"><label>Address</label><input type="text" id="adAddress"></div>
+        <div class="form-group"><label>Postal Code</label><input type="text" id="adPostal"></div>
+        <button type="submit" class="btn btn-solid">Save Address <i class="fa-solid fa-floppy-disk"></i></button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRODUCT DETAIL PAGE ===== -->
+<div class="product-detail-page" id="productDetailPage">
+  <div class="pd-header container">
+    <button id="closeProductDetail" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Back</button>
+  </div>
+  <div class="container pd-container">
+    <div class="pd-image"><i class="fa-solid" id="pdIcon"></i></div>
+    <div class="pd-info">
+      <span class="eyebrow" id="pdCategory">Category</span>
+      <h1 id="pdTitle">Product Name</h1>
+      <p id="pdDesc">Product description goes here.</p>
+      <div class="pd-price" id="pdPrice">Starting from ৳500</div>
+      <div class="pd-specs" id="pdSpecs"></div>
+      <div class="pd-actions">
+        <button class="btn btn-solid btn-lg" id="pdOrderBtn">Order Now <i class="fa-solid fa-cart-shopping"></i></button>
+        <button class="btn btn-outline btn-lg" id="pdWishBtn"><i class="fa-regular fa-heart"></i> Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FIREBASE SDK ===== -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
